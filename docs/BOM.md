@@ -58,7 +58,7 @@ Purchase prices for these items were not recorded for this build.
 | Wiska SPRINT ESKV 25 BK [10066123](https://www.wiska.com/en/30/pde/10066123/eskv-25-bk.html) | Not purchased | — | Optional M25 gland. |
 | Wiska MFD 25/03/045 [10103325](https://www.wiska.com/en/30/pde/10103325/mfd-2503045.html) | Not purchased | — | Three-hole insert for 2.5–4.5 mm cable diameters in a compatible SPRINT 25 gland. |
 
-The standard build is intended for dry indoor use. No IP rating is claimed for the completed installation.
+Correctly sized glands and matching inserts should help preserve the enclosure’s ingress protection. The level achieved depends on cable sizing, fit and installation.
 
 ## Bare PCB order and delivery
 
