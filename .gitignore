@@ -1,0 +1,3 @@
+# Keep local ESPHome credentials and build output out of Git.
+secrets.yaml
+.esphome/
