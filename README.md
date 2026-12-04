@@ -23,10 +23,9 @@ Power the board through the DevKitC's **Micro-USB** port or through the two-pole
 
 ## Open the KiCad project
 
-Open [board.kicad_pro](board.kicad_pro) in **KiCad 10**. Keep the schematic, PCB, footprint library table and `ESP32-TempMonitor-12.pretty` folder together. KiCad loads the project-local footprints from that folder.
+Download and extract [the KiCad source bundle](ESP32-TempMonitor-12-source.zip), then open `board.kicad_pro` in **KiCad 10**. Keep the schematic, PCB, footprint library table and `ESP32-TempMonitor-12.pretty` folder together. KiCad loads the project-local footprints from that folder.
 
-- [Schematic](board.kicad_sch) and [PCB layout](board.kicad_pcb)
-- [Design notes](DESIGN.md)
+- The bundle includes the schematic (`board.kicad_sch`), PCB layout (`board.kicad_pcb`) and design notes (`DESIGN.md`).
 - `scripts/` contains the PCBKit design and board update scripts. The native KiCad project opens without running them.
 
 ## Enclosure and assembly
@@ -35,8 +34,18 @@ The carrier is a **90 × 90 mm, 1.6 mm, two-layer PCB** with 12 mm corner chamfe
 
 Orient the DevKitC's Micro-USB socket toward the **USB END** marking. The Wi-Fi antenna sits at the other end, above a keepout on both copper layers.
 
+## ESPHome setup
+
+These examples target ESPHome 2026.11.x. The original six-probe prototype is in use. The new twelve-probe PCB and these configurations still need hardware verification.
+
+1. **Prepare secrets.** Copy [`secrets.example.yaml`](esphome/secrets.example.yaml) to `secrets.yaml` beside both configurations in your ESPHome directory. Fill in your Wi-Fi details, a unique base64 API key generated from 32 random bytes, and a unique OTA password. Keep `secrets.yaml` local.
+2. **Discover.** Flash [`discovery.yaml`](esphome/discovery.yaml) over USB and watch the ESPHome startup logs. The four 1-Wire buses scan without sensor declarations.
+3. **Assign.** With power off, connect one probe to its intended port, then boot and note its ROM address. Label the probe and repeat for the others. The three ports on each bus are electrically parallel, so the scan cannot identify the physical port. Replace the synthetic addresses in [`example.yaml`](esphome/example.yaml), edit the display names, and remove whole blocks for unused ports. Keep the device name and secrets consistent when switching to the example over OTA. The default update interval is 10 seconds.
+4. **Calibrate.** Start with all offsets at zero. Follow the [calibration guide](docs/calibration.md) to compare the probes, apply measured offsets and verify them.
+5. **Install.** Fit the labelled probes in their assigned locations and check their readings in Home Assistant. For pipe measurements, verify thermal contact and insulation after fitting.
+
 ## Prototype status
 
 The 1:1 paper fit check passed. KiCad's electrical and board design-rule checks passed, and the routed PCB matches the schematic.
 
-The first assembled board still needs testing. Check each bus with one probe, then run all twelve at the intended cable lengths. Test the two power options separately and check Wi-Fi with the lid closed and the top mounting screw installed.
+The first batch of five PCBs was ordered from JLCPCB on **4 December 2026**. The first assembled board still needs testing. Check each bus with one probe, then run all twelve at the intended cable lengths. Test the two power options separately and check Wi-Fi with the lid closed and the top mounting screw installed.
