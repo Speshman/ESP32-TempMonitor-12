@@ -49,3 +49,9 @@ These examples target ESPHome 2026.11.x. The original six-probe prototype is in 
 The 1:1 paper fit check passed. KiCad's electrical and board design-rule checks passed, and the routed PCB matches the schematic.
 
 The first batch of five PCBs was ordered from JLCPCB on **4 December 2026**. The first assembled board still needs testing. Check each bus with one probe, then run all twelve at the intended cable lengths. Test the two power options separately and check Wi-Fi with the lid closed and the top mounting screw installed.
+
+
+## Bill of materials
+
+- [Bill of materials and purchasing notes](docs/BOM.md)
+- [Spreadsheet-ready BOM (CSV)](docs/BOM.csv)
