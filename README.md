@@ -1,5 +1,7 @@
 # ESP32-TempMonitor-12
 
+> **Work in progress. Use at your own risk.** The PCB and ESPHome configuration still need testing together on assembled hardware. Verify the wiring and power connections before use.
+
 A through-hole carrier PCB for an Espressif **ESP32-DevKitC-32E** and up to **12 powered DS18B20 temperature probes**. It fits a **Wiska COMBI 607** enclosure and is intended for ESPHome and Home Assistant. The DevKitC mounts in two 19-pin sockets and can be removed.
 
 ## Sensor wiring
