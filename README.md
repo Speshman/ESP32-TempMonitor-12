@@ -57,3 +57,8 @@ The first batch of five PCBs was ordered from JLCPCB on **4 December 2026**. The
 
 - [Bill of materials and purchasing notes](docs/BOM.md)
 - [Spreadsheet-ready BOM (CSV)](docs/BOM.csv)
+
+
+## Hardware licence
+
+The PCB design is shared for personal, non-commercial use. Hobbyists can have boards fabricated for their own use and pass spares to other makers at cost. See the [hardware licence](LICENSE-HARDWARE.md) for the terms.
